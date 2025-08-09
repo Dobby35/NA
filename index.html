@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كوبايات الأحجار الطبيعية | لمسة فنية يومية</title>
+  <meta name="description" content="كوبايات مصنوعة من أحجار طبيعية مختارة بعناية. جمال، صلابة، وطاقة مميزة في كل رشفة." />
+  <meta name="theme-color" content="#2e1065" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            night: { 900: '#0b1020', 800: '#121735', 700:'#1a1f4b' },
+            amethyst: { 400:'#9b7bf3', 500:'#7c5cf0', 600:'#6b50dd' },
+            glass: 'rgba(255,255,255,0.08)'
+          },
+          backdropBlur: { xs: '2px' },
+          boxShadow: {
+            glass: '0 10px 30px rgba(0,0,0,0.25)',
+            glow: '0 0 20px rgba(124,92,240,0.35)'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+            pulseSoft: { '0%,100%': { opacity:.65 }, '50%': { opacity:1 } }
+          },
+          animation: { float: 'float 6s ease-in-out infinite', pulseSoft:'pulseSoft 5s ease-in-out infinite' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass {
+      background: radial-gradient(120% 120% at 10% 10%, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+                  linear-gradient( to bottom right, rgba(255,255,255,0.06), rgba(255,255,255,0.02) );
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+    .bg-grid {
+      background-image:
+        radial-gradient(80rem 80rem at 80% -20%, rgba(124,92,240,0.18), transparent 40%),
+        radial-gradient(70rem 70rem at -10% 120%, rgba(0,195,255,0.15), transparent 40%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+    .btn-primary { transition: transform .15s ease, box-shadow .2s ease; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,92,240,.45); }
+    .dir-rtl [dir="rtl"] .flip-x { transform: scaleX(-1); }
+  </style>
+</head>
+
+<body data-theme="dark" class="font-sans text-white bg-night-900 bg-grid min-h-screen selection:bg-amethyst-600 selection:text-white">
+  <!-- Top Controls -->
+  <div class="fixed z-50 top-4 inset-x-0">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="glass rounded-2xl shadow-glass flex items-center justify-between px-3 py-2">
+        <div class="flex items-center gap-2">
+          <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-amethyst-500 to-indigo-600 shadow-glow grid place-content-center">
+            <span class="text-lg font-extrabold">نَا</span>
+          </div>
+          <span class="text-sm sm:text-base font-semibold" data-i18n="brand">نَا | NA</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="langToggle" class="glass rounded-xl px-3 py-2 text-sm hover:shadow-glass">AR / EN</button>
+          <button id="dirToggle" class="glass rounded-xl px-3 py-2 text-sm hover:shadow-glass" data-i18n="dir">RTL</button>
+          <button id="themeToggle" class="glass rounded-xl px-3 py-2 text-sm hover:shadow-glass" aria-label="Toggle theme">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="pt-28 sm:pt-36">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight">
+            <span data-i18n="hero_title_line1">كوبايات أحجار طبيعية</span>
+            <span class="block text-amethyst-400" data-i18n="hero_title_line2">جمال ملموس في كل رشفة</span>
+          </h1>
+          <p class="mt-4 text-night-100/80 text-lg sm:text-xl max-w-prose" data-i18n="hero_sub">
+            مصنوعة يدويًا بعناية، كل حجر يُختار بعين فنان... ليحكي قصة بين أيدك. لمسة زجاجية راقية، وبرودة طبيعية تليق بمزاجك.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#products" class="btn-primary inline-flex items-center gap-2 rounded-2xl bg-amethyst-600 px-5 py-3 font-semibold">
+              <span data-i18n="cta_shop">تسوق الآن</span> <span>↗</span>
+            </a>
+            <a target="_blank" href="https://wa.me/201000000000?text=أرغب%20في%20طلب%20كوبايات%20أحجار"
+               class="glass inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold">
+              <span data-i18n="cta_whatsapp">تواصل عبر واتساب</span> <span>💬</span>
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-6">
+            <div class="flex -space-x-3 rtl:space-x-reverse">
+              <img class="h-9 w-9 rounded-full ring-2 ring-night-900" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format" alt="" />
+              <img class="h-9 w-9 rounded-full ring-2 ring-night-900" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=80&auto=format" alt="" />
+              <img class="h-9 w-9 rounded-full ring-2 ring-night-900" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=80&auto=format" alt="" />
+            </div>
+            <p class="text-sm text-white/80" data-i18n="social_proof">+500 عميل سعيد هذا الشهر</p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-6 blur-3xl opacity-60 pointer-events-none"
+               style="background: radial-gradient(30rem 30rem at 70% 30%, rgba(124,92,240,.35), transparent),
+                              radial-gradient(30rem 30rem at 30% 70%, rgba(0,195,255,.25), transparent)"></div>
+          <div class="relative glass rounded-3xl p-3 sm:p-4 shadow-glass">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-night-800 via-night-900 to-night-800 grid place-items-center">
+              <!-- Replace with your hero product image -->
+              <img class="h-full w-full object-cover opacity-90 animate-float"
+                   src="https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format"
+                   alt="NA hero" />
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div class="glass rounded-xl p-3 text-center">
+                <div class="text-2xl">🌿</div>
+                <div class="text-xs text-white/70" data-i18n="chip_natural">أحجار طبيعية</div>
+              </div>
+              <div class="glass rounded-xl p-3 text-center">
+                <div class="text-2xl">❄️</div>
+                <div class="text-xs text-white/70" data-i18n="chip_cool">تبريد طبيعي</div>
+              </div>
+              <div class="glass rounded-xl p-3 text-center">
+                <div class="text-2xl">🖐️</div>
+                <div class="text-xs text-white/70" data-i18n="chip_handmade">صناعة يدوية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Products -->
+  <section id="products" class="mt-20 sm:mt-28">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="products_title">منتجات مختارة</h2>
+        <a href="#faq" class="text-amethyst-400 hover:underline" data-i18n="products_help">تحتاج مساعدة في الاختيار؟</a>
+      </div>
+
+      <div id="productGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS will render products -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="mt-20 sm:mt-28">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="glass rounded-3xl p-6 sm:p-10 shadow-glass">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">🪨</div>
+            <div>
+              <h3 class="font-bold" data-i18n="feat1_t">اختيار أحجار بعناية</h3>
+              <p class="text-white/75" data-i18n="feat1_d">كل حجر يُختار بعين فنان... ليحكي قصة بين أيدك.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">🧊</div>
+            <div>
+              <h3 class="font-bold" data-i18n="feat2_t">توازن حراري</h3>
+              <p class="text-white/75" data-i18n="feat2_d">الحجر الطبيعي يحافظ على برودة مشروبك لفترة أطول من الزجاج التقليدي—وهو خيار صحي أكثر لجسمك.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">🎁</div>
+            <div>
+              <h3 class="font-bold" data-i18n="feat3_t">تغليف هدايا</h3>
+              <p class="text-white/75" data-i18n="feat3_d">صندوق فاخر مع بطاقة مخصصة—هدية جاهزة من القلب.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="mt-20 sm:mt-28">
+    <div class="mx-auto max-w-7xl px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="testi_title">آراء من جرّبوا</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-5">
+        <article class="glass rounded-2xl p-5 shadow-glass">
+          <div class="text-yellow-300">★★★★★</div>
+          <p class="mt-3 text-white/85" data-i18n="t1">ملمس الحجر فاخر جدًا، والإحساس مختلف فعلًا عن أي كوب زجاج.</p>
+          <div class="mt-4 text-sm text-white/60">— سارة</div>
+        </article>
+        <article class="glass rounded-2xl p-5 shadow-glass">
+          <div class="text-yellow-300">★★★★★</div>
+          <p class="mt-3 text-white/85" data-i18n="t2">الكوارتز الوردي خرافي، مناسب كهدية. التغليف أنيق.</p>
+          <div class="mt-4 text-sm text-white/60">— أحمد</div>
+        </article>
+        <article class="glass rounded-2xl p-5 shadow-glass">
+          <div class="text-yellow-300">★★★★★</div>
+          <p class="mt-3 text-white/85" data-i18n="t3">وصول سريع والقواعد مضادة للخدش. تجربة ممتازة.</p>
+          <div class="mt-4 text-sm text-white/60">— ليلى</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mt-20 sm:mt-28 pb-24">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="faq_title">أسئلة شائعة</h2>
+          <p class="mt-3 text-white/80" data-i18n="faq_sub">لو عندك سؤال مختلف، كلمنا على واتساب وسنرد فورًا.</p>
+          <a target="_blank" href="https://wa.me/2010000000000000000?text=سؤال%20عن%20كوبايات%20الأحجار" class="mt-5 inline-flex items-center gap-2 text-amethyst-400 hover:underline">
+            <span data-i18n="faq_cta">راسلنا الآن</span> 💬
+          </a>
+        </div>
+        <div class="space-y-4">
+          <details class="glass rounded-xl p-4">
+            <summary class="font-semibold cursor-pointer" data-i18n="q1">هل الكوب مناسب للمشروبات الساخنة والباردة؟</summary>
+            <p class="mt-3 text-white/80" data-i18n="a1">نعم، الأحجار الطبيعية تتحمل فروق الحرارة مع قاعدة عازلة للسطح.</p>
+          </details>
+          <details class="glass rounded-xl p-4">
+            <summary class="font-semibold cursor-pointer" data-i18n="q2">هل كل قطعة لها تموجات مختلفة؟</summary>
+            <p class="mt-3 text-white/80" data-i18n="a2">نعم، كل حجر فريد، وقد تختلف التموجات بشكل بسيط—جمال الأصالة.</p>
+          </details>
+          <details class="glass rounded-xl p-4">
+            <summary class="font-semibold cursor-pointer" data-i18n="q3">مدة الشحن داخل مصر؟</summary>
+            <p class="mt-3 text-white/80" data-i18n="a3">٢-٤ أيام عمل للقاهرة والجيزة، و٣-٧ للمحافظات.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-white/60 text-sm">© <span id="y"></span> نَا | NA</p>
+      <div class="text-white/60 text-sm" data-i18n="foot">صنع بحب—[جميع الحقوق محفوظة لبراند NA].</div>
+    </div>
+  </footer>
+
+  <script>
+    // State
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const isRtl = () => document.documentElement.getAttribute('dir') === 'rtl';
+
+    // Persistent Theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.body.dataset.theme = savedTheme;
+    $('#themeIcon').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+    // Year
+    $('#y').textContent = new Date().getFullYear();
+
+    // Products (AR/EN)
+    const products = [
+      {
+        id:'agate', ar:{name:'كوب عقيق', stone:'عقيق', desc:'تموجات دافئة وطاقة متزنة.'},
+        en:{name:'Agate Cup', stone:'Agate', desc:'Warm banding and balanced energy.'},
+        price:'650', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      },
+      {
+        id:'roseq', ar:{name:'كوب كوارتز وردي', stone:'كوارتز وردي', desc:'رومانسية ناعمة ولمسة رقيقة.'},
+        en:{name:'Rose Quartz Cup', stone:'Rose Quartz', desc:'Soft romance with gentle touch.'},
+        price:'720', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      },
+      {
+        id:'jasper', ar:{name:'كوب يشب', stone:'يشب', desc:'طابع ترابي وأناقة كلاسيكية.'},
+        en:{name:'Jasper Cup', stone:'Jasper', desc:'Earthy character, classic elegance.'},
+        price:'590', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      },
+      {
+        id:'lapis', ar:{name:'كوب لازورد', stone:'لازورد', desc:'زرقة ملكية وبريق ذهبي.'},
+        en:{name:'Lapis Lazuli Cup', stone:'Lapis', desc:'Royal blue with golden flecks.'},
+        price:'880', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      },
+      {
+        id:'onyx', ar:{name:'كوب أونيكس', stone:'أونيكس', desc:'سوداوية فاخرة ولمعة عميقة.'},
+        en:{name:'Onyx Cup', stone:'Onyx', desc:'Luxurious dark depth and shine.'},
+        price:'790', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      },
+      {
+        id:'malachite', ar:{name:'كوب مالاكيت', stone:'مالاكيت', desc:'تموجات زمردية آسرة.'},
+        en:{name:'Malachite Cup', stone:'Malachite', desc:'Hypnotic emerald waves.'},
+        price:'930', img:'https://d.top4top.io/p_350868emc1.png?q=80&w=1200&auto=format'
+      }
+    ];
+
+    // i18n strings
+    const dict = {
+      ar: {
+        brand: 'نَا | NA',
+        dir: 'RTL',
+        hero_title_line1: 'كوبايات أحجار طبيعية',
+        hero_title_line2: 'جمال ملموس في كل رشفة',
+        hero_sub: 'مصنوعة يدويًا بعناية، كل حجر يُختار بعين فنان... ليحكي قصة بين أيدك. لمسة زجاجية راقية، وبرودة طبيعية تليق بمزاجك.',
+        cta_shop: 'تسوق الآن',
+        cta_whatsapp: 'تواصل عبر واتساب',
+        social_proof: '+500 عميل سعيد هذا الشهر',
+        chip_natural: 'أحجار طبيعية',
+        chip_cool: 'تبريد طبيعي',
+        chip_handmade: 'صناعة يدوية',
+        products_title: 'منتجات مختارة',
+        products_help: 'تحتاج مساعدة في الاختيار؟',
+        buy: 'اطلب الآن',
+        egp: 'جنيه',
+        feat1_t: 'اختيار أحجار بعناية', feat1_d: 'كل حجر يُختار بعين فنان... ليحكي قصة بين أيدك.',
+        feat2_t: 'توازن حراري', feat2_d: 'الحجر الطبيعي يحافظ على برودة مشروبك لفترة أطول من الزجاج التقليدي—وهو خيار صحي أكثر لجسمك.',
+        feat3_t: 'تغليف هدايا', feat3_d: 'صندوق فاخر مع بطاقة مخصصة—هدية جاهزة من القلب.',
+        testi_title: 'آراء من جرّبوا',
+        t1:'ملمس الحجر فاخر جدًا، والإحساس مختلف فعلًا عن أي كوب زجاج.',
+        t2:'الكوارتز الوردي خرافي، مناسب كهدية. التغليف أنيق.',
+        t3:'وصول سريع والقواعد مضادة للخدش. تجربة ممتازة.',
+        faq_title:'أسئلة شائعة', faq_sub:'لو عندك سؤال مختلف، كلمنا على واتساب وسنرد فورًا.', faq_cta:'راسلنا الآن',
+        q1:'هل الكوب مناسب للمشروبات الساخنة والباردة؟', a1:'نعم، الأحجار الطبيعية تتحمل فروق الحرارة مع قاعدة عازلة للسطح.',
+        q2:'هل كل قطعة لها تموجات مختلفة؟', a2:'نعم، كل حجر فريد، وقد تختلف التموجات بشكل بسيط—جمال الأصالة.',
+        q3:'مدة الشحن داخل مصر؟', a3:'٢-٤ أيام عمل للقاهرة والجيزة، و٣-٧ للمحافظات.',
+        foot:'صنع بحب—جميع الحفوق محفوظه لبراند NA.'
+      },
+      en: {
+        brand: 'نَا | NA',
+        dir: 'LTR',
+        hero_title_line1: 'Natural Stone Cups',
+        hero_title_line2: 'Tactile beauty in every sip',
+        hero_sub: 'Handcrafted from agate, rose quartz, and lapis. Glassy elegance with the cool of stone.',
+        cta_shop: 'Shop now',
+        cta_whatsapp: 'Chat on WhatsApp',
+        social_proof: '500+ happy customers this month',
+        chip_natural: 'Natural stones',
+        chip_cool: 'Thermal balance',
+        chip_handmade: 'Handmade',
+        products_title: 'Featured products',
+        products_help: 'Need help choosing?',
+        buy: 'Order now',
+        egp: 'EGP',
+        feat1_t: 'Curated stones', feat1_d: 'Agate, rose quartz, lapis—authentic beauty and texture.',
+        feat2_t: 'Thermal balance', feat2_d: 'Stone keeps drinks cooler longer than regular glass.',
+        feat3_t: 'Gift-ready', feat3_d: 'Luxury box and custom card—ready to gift.',
+        testi_title: 'What they say',
+        t1:'Luxurious texture—feels different from ordinary glass.',
+        t2:'Rose quartz is stunning. Perfect gift and elegant packaging.',
+        t3:'Fast delivery and anti-scratch bases. Excellent experience.',
+        faq_title:'FAQ', faq_sub:'Got a different question? WhatsApp us—quick replies.', faq_cta:'Message us',
+        q1:'Hot and cold friendly?', a1:'Yes—natural stone handles temperature changes with an insulated base.',
+        q2:'Unique veining per piece?', a2:'Yes—each stone is unique. Minor differences are the charm.',
+        q3:'Shipping time in Egypt?', a3:'2–4 business days Cairo/Giza, 3–7 for other governorates.',
+        foot:'Crafted with love—glassmorphic design, refined experience.'
+      }
+    };
+
+    let lang = localStorage.getItem('lang') || 'ar';
+    function applyI18n() {
+      const d = dict[lang];
+      $$('#products [data-i18n-price]').forEach((el)=>{ el.textContent = el.dataset.i18nPrice + ' ' + d.egp; });
+      Object.entries(d).forEach(([k,v])=>{
+        $(`[data-i18n="${k}"]`) && ($(`[data-i18n="${k}"]`).textContent = v);
+      });
+      document.documentElement.lang = lang === 'ar' ? 'ar' : 'en';
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    }
+
+    // Render products
+    function renderProducts() {
+      const grid = $('#productGrid');
+      grid.innerHTML = '';
+      products.forEach(p=>{
+        const t = lang === 'ar' ? p.ar : p.en;
+        const card = document.createElement('article');
+        card.className = 'glass rounded-2xl overflow-hidden shadow-glass hover:shadow-glow transition-shadow';
+        card.innerHTML = `
+          <div class="aspect-[4/3] bg-night-800 overflow-hidden">
+            <img src="${p.img}" alt="${t.name}" class="h-full w-full object-cover hover:scale-[1.02] transition-transform duration-300" onerror="this.style.display='none'; this.parentElement.classList.add('grid','place-items-center'); this.parentElement.innerHTML='<div class=\\'text-white/50\\'>[ضع صورتك هنا]</div>';" />
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg">${t.name}</h3>
+              <span class="text-amethyst-400 font-extrabold"><span data-i18n-price="${p.price}">${p.price}</span> <span data-i18n="egp"></span></span>
+            </div>
+            <p class="mt-1 text-white/75">${t.desc}</p>
+            <div class="mt-3 text-white/60 text-sm">🪨 ${t.stone}</div>
+            <div class="mt-4 flex items-center gap-2">
+              <a target="_blank" class="btn-primary inline-flex items-center justify-center gap-2 rounded-xl bg-amethyst-600 px-4 py-2 font-semibold flex-1"
+                 href="https://wa.me/201000000000?text=${encodeURIComponent((lang==='ar'?'أرغب في طلب ':'I want to order ')+ t.name)}">
+                <span data-i18n="buy">${dict[lang].buy}</span> ↗
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Toggles
+    $('#themeToggle').addEventListener('click', ()=>{
+      const cur = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.body.dataset.theme = cur;
+      localStorage.setItem('theme', cur);
+      $('#themeIcon').textContent = cur === 'dark' ? '🌙' : '☀️';
+    });
+
+    $('#langToggle').addEventListener('click', ()=>{
+      lang = lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('lang', lang);
+      applyI18n(); renderProducts();
+    });
+
+    $('#dirToggle').addEventListener('click', ()=>{
+      const now = document.documentElement.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+      document.documentElement.setAttribute('dir', now);
+      $('#dirToggle').textContent = now.toUpperCase();
+    });
+
+    // Initial render
+    applyI18n();
+    renderProducts();
+  </script>
+</body>
+</html>
